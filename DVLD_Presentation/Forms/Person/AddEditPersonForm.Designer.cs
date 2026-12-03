@@ -318,6 +318,7 @@
             // 
             // btnClose
             // 
+            this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnClose.Image = global::DVLD_Presentation.Properties.Resources.close;
             resources.ApplyResources(this.btnClose, "btnClose");
             this.btnClose.Name = "btnClose";
@@ -352,8 +353,10 @@
             // 
             // AddEditPersonForm
             // 
+            this.AcceptButton = this.btnSave;
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.CancelButton = this.btnClose;
             this.Controls.Add(this.lkl_RemoveImage);
             this.Controls.Add(this.pictureBox9);
             this.Controls.Add(this.pictureBox1);

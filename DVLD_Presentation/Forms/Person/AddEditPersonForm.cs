@@ -46,7 +46,7 @@ namespace DVLD_Presentation.Forms
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        private void setupConmponents()
+        private void _SetupConmponents()
         {
             dateTimePicker.MaxDate = DateTime.Today.AddYears(-18);
             rbMale.Select();
@@ -91,12 +91,14 @@ namespace DVLD_Presentation.Forms
 
         private void AddEditPersonForm_Load(object sender, EventArgs e)
         {
-            setupConmponents();
+            _SetupConmponents();
 
             if (_Mode == enMode.eEdit)
             {
                 loadPersonData();
             }
+
+            lkl_RemoveImage.Visible = (px_PersonImage.Image != null) && !string.IsNullOrWhiteSpace(PersonToEdit?.ImagePath);
         }
 
         private void rbMale_CheckedChanged(object sender, EventArgs e)
@@ -184,7 +186,6 @@ namespace DVLD_Presentation.Forms
 
         private void _AddNew()
         {
-            _UpdatePersonImagePath();
 
             Person person = new Person(txtNationalNo.Text, txtFirstName.Text, txtSeconedName.Text,
                 txtThirdName.Text, txtLastName.Text, dateTimePicker.Value,
@@ -240,7 +241,6 @@ namespace DVLD_Presentation.Forms
 
         private void _Update()
         {
-            _UpdatePersonImagePath();
             _FillPersonObject();
 
             try
@@ -276,6 +276,7 @@ namespace DVLD_Presentation.Forms
                 return;
             }
 
+            _UpdatePersonImagePath();
             if (_Mode == enMode.eAddNew)
                 _AddNew();
             else
@@ -335,6 +336,7 @@ namespace DVLD_Presentation.Forms
                 }
 
                 _Load_PersonImage(selectedFilePath);
+                lkl_RemoveImage.Visible = true;
             }
         }
 
@@ -349,6 +351,8 @@ namespace DVLD_Presentation.Forms
             px_PersonImage.Image = rbMale.Checked
                 ? Resources.Male
                 : Resources.Female;
+
+            lkl_RemoveImage.Visible = false;
         }
     }
 }

@@ -39,8 +39,11 @@ namespace DVLD_Presentation
             peopleManagementForm.Show();
         }
 
+        bool btnSignedOutClicked = false;
         private void signOutToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            btnSignedOutClicked = true;
+
             if (loginForm != null)
                 loginForm.Show();
 
@@ -94,11 +97,6 @@ namespace DVLD_Presentation
             }
 
             ManageTestTypesForm.Show();
-        }
-
-        private void MainForm_FormClosed(object sender, FormClosedEventArgs e)
-        {
-            loginForm.Close();
         }
 
         private void locaLicenseToolStripMenuItem_Click(object sender, EventArgs e)
@@ -183,6 +181,12 @@ namespace DVLD_Presentation
         {
             Form form = new ManageDetainedLiceses();
             form.ShowDialog();
+        }
+
+        private void MainForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            if(!btnSignedOutClicked)
+                loginForm.Close();
         }
     }
 }

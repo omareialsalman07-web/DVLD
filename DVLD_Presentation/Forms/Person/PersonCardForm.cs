@@ -28,5 +28,10 @@ namespace DVLD_Presentation.Forms
         {
             ctrlPersonCard1.LoadPerson(_PersonID);
         }
+
+        private void ctrlPersonCard1_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

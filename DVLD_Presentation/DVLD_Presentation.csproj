@@ -199,10 +199,10 @@
     <Compile Include="Forms\User\UserCardForm.Designer.cs">
       <DependentUpon>UserCardForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\LoginForm.cs">
+    <Compile Include="Forms\Login\LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\LoginForm.Designer.cs">
+    <Compile Include="Forms\Login\LoginForm.Designer.cs">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\Person\PeopleManagementForm.cs">
@@ -356,7 +356,7 @@
     <EmbeddedResource Include="Forms\Applications\LocalLicenseApplicationCardForm.resx">
       <DependentUpon>LocalLicenseApplicationCardForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\LoginForm.resx">
+    <EmbeddedResource Include="Forms\Login\LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Applications\ManageApplicationTypesForm.resx">
